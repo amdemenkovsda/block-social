@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Block Social — iOS Prototype</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&family=SF+Pro+Text:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Device Frame -->
+    <div class="device-frame">
+        <div class="device-notch"></div>
+        <div class="device-screen">
+            
+            <!-- ==================== ONBOARDING SCREENS ==================== -->
+            
+            <!-- Onboarding Step 1: Value -->
+            <div class="screen active" id="onboarding-1">
+                <div class="screen-content">
+                    <div class="progress-bar">
+                        <div class="progress-step active"></div>
+                        <div class="progress-step"></div>
+                        <div class="progress-step"></div>
+                        <div class="progress-step"></div>
+                    </div>
+                    
+                    <div class="onboarding-content">
+                        <div class="onboarding-icon">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2v10l4 4"/>
+                                <circle cx="12" cy="12" r="10"/>
+                            </svg>
+                        </div>
+                        
+                        <h1 class="onboarding-title">Scroll less.<br>Earn it instead.</h1>
+                        <p class="onboarding-subtitle">Social apps stay blocked until you earn minutes with real activity.</p>
+                    </div>
+                    
+                    <button class="btn-primary" onclick="showScreen('onboarding-2')">Continue</button>
+                </div>
+            </div>
+            
+            <!-- Onboarding Step 2: Choose Apps -->
+            <div class="screen" id="onboarding-2">
+                <div class="screen-content">
+                    <div class="progress-bar">
+                        <div class="progress-step active"></div>
+                        <div class="progress-step active"></div>
+                        <div class="progress-step"></div>
+                        <div class="progress-step"></div>
+                    </div>
+                    
+                    <div class="header-section">
+                        <h2>Choose Apps to Block</h2>
+                        <p class="subtitle">Select which social apps you want to control</p>
+                    </div>
+                    
+                    <div class="app-list">
+                        <div class="app-select-row selected" onclick="toggleApp(this)">
+                            <div class="app-icon tiktok">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                            </div>
+                            <span class="app-name">TikTok</span>
+                            <div class="checkbox checked"></div>
+                        </div>
+                        
+                        <div class="app-select-row selected" onclick="toggleApp(this)">
+                            <div class="app-icon instagram">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            </div>
+                            <span class="app-name">Instagram</span>
+                            <div class="checkbox checked"></div>
+                        </div>
+                        
+                        <div class="app-select-row" onclick="toggleApp(this)">
+                            <div class="app-icon youtube">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                            </div>
+                            <span class="app-name">YouTube</span>
+                            <div class="checkbox"></div>
+                        </div>
+                        
+                        <div class="app-select-row" onclick="toggleApp(this)">
+                            <div class="app-icon telegram">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                            </div>
+                            <span class="app-name">Telegram</span>
+                            <div class="checkbox"></div>
+                        </div>
+                        
+                        <div class="app-select-row" onclick="toggleApp(this)">
+                            <div class="app-icon twitter">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            </div>
+                            <span class="app-name">X</span>
+                            <div class="checkbox"></div>
+                        </div>
+                    </div>
+                    
+                    <p class="info-note">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                        Block Social uses iOS Screen Time to control access.
+                    </p>
+                    
+                    <button class="btn-primary" onclick="showScreen('onboarding-3')">Enable Blocking</button>
+                </div>
+            </div>
+            
+            <!-- Onboarding Step 3: Screen Time Permission -->
+            <div class="screen" id="onboarding-3">
+                <div class="screen-content">
+                    <div class="progress-bar">
+                        <div class="progress-step active"></div>
+                        <div class="progress-step active"></div>
+                        <div class="progress-step active"></div>
+                        <div class="progress-step"></div>
+                    </div>
+                    
+                    <div class="permission-card">
+                        <div class="permission-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2v10l4 4"/>
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </div>
+                        <h3>Allow Screen Time Control</h3>
+                        <p>To block and unlock selected apps, Block Social needs permission to manage Screen Time.</p>
+                        
+                        <button class="btn-primary" onclick="showScreen('onboarding-4')">Allow</button>
+                        <button class="btn-text" onclick="showScreen('onboarding-4')">Skip for now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Onboarding Step 4: Rules -->
+            <div class="screen" id="onboarding-4">
+                <div class="screen-content">
+                    <div class="progress-bar">
+                        <div class="progress-step active"></div>
+                        <div class="progress-step active"></div>
+                        <div class="progress-step active"></div>
+                        <div class="progress-step active"></div>
+                    </div>
+                    
+                    <div class="header-section">
+                        <h2>How You Earn</h2>
+                        <p class="subtitle">Complete activities to earn social media time</p>
+                    </div>
+                    
+                    <div class="rules-card">
+                        <div class="rule-row">
+                            <div class="rule-icon accent">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4v16M18 4v16M6 12h12"/><circle cx="6" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="4" r="2"/><circle cx="18" cy="20" r="2"/></svg>
+                            </div>
+                            <span class="rule-text">1 push-up</span>
+                            <span class="rule-value">= 30 sec</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="rule-row">
+                            <div class="rule-icon accent">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4v16M11 4v16M4 12h16"/></svg>
+                            </div>
+                            <span class="rule-text">100 steps</span>
+                            <span class="rule-value">= 1 min</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="rule-row">
+                            <div class="rule-icon accent">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            </div>
+                            <span class="rule-text">Manual activities</span>
+                            <span class="rule-value">Daily limits</span>
+                        </div>
+                    </div>
+                    
+                    <p class="info-note small">Camera-verified exercises can't be cheated</p>
+                    
+                    <button class="btn-accent" onclick="showScreen('home')">Start</button>
+                </div>
+            </div>
+            
+            <!-- ==================== MAIN APP SCREENS ==================== -->
+            
+            <!-- Home Screen -->
+            <div class="screen" id="home">
+                <div class="screen-content with-tabs">
+                    <div class="nav-header">
+                        <span class="nav-title">Block Social</span>
+                    </div>
+                    
+                    <div class="time-display">
+                        <div class="time-number"><span class="accent">18</span> <span class="time-unit">min</span></div>
+                        <p class="time-label">Available social time</p>
+                        <p class="time-earned">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8" stroke="white" stroke-width="2"/></svg>
+                            Earned today: 24 min
+                        </p>
+                    </div>
+                    
+                    <div class="status-card">
+                        <div class="status-header">
+                            <span>App Status</span>
+                            <span class="status-count accent">1 unlocked</span>
+                        </div>
+                        
+                        <div class="app-status-row">
+                            <div class="app-icon-small tiktok locked">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                                <div class="lock-overlay">🔒</div>
+                            </div>
+                            <span class="app-status-name muted">TikTok</span>
+                            <span class="badge blocked">Blocked</span>
+                        </div>
+                        
+                        <div class="app-status-row">
+                            <div class="app-icon-small instagram">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            </div>
+                            <span class="app-status-name">Instagram</span>
+                            <span class="badge unlocked">8 min left</span>
+                        </div>
+                    </div>
+                    
+                    <div class="home-actions">
+                        <button class="btn-accent" onclick="showScreen('earn')">Earn More Minutes</button>
+                        <button class="btn-secondary" onclick="showScreen('access')">Unlock Social App</button>
+                    </div>
+                </div>
+                
+                <nav class="tab-bar">
+                    <div class="tab active" onclick="showScreen('home')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                        <span>Home</span>
+                    </div>
+                    <div class="tab" onclick="showScreen('earn')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                        <span>Earn</span>
+                    </div>
+                    <div class="tab" onclick="showScreen('access')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+                        <span>Access</span>
+                    </div>
+                    <div class="tab" onclick="showScreen('stats')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+                        <span>Stats</span>
+                    </div>
+                </nav>
+            </div>
+            
+            <!-- Earn Screen -->
+            <div class="screen" id="earn">
+                <div class="screen-content with-tabs">
+                    <div class="nav-header large">
+                        <h1>Earn Minutes</h1>
+                    </div>
+                    
+                    <div class="balance-card">
+                        <div class="balance-left">
+                            <span class="balance-label">Your Balance</span>
+                            <div class="balance-value"><span class="accent">18</span> <span class="unit">min</span></div>
+                        </div>
+                        <div class="balance-right">
+                            <span class="balance-label">Earned Today</span>
+                            <div class="balance-earned">+24 min</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Push-ups Card -->
+                    <div class="activity-card" onclick="showScreen('camera-activity')">
+                        <div class="activity-header">
+                            <div class="activity-icon accent-bg">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4v16M18 4v16M6 12h12"/></svg>
+                            </div>
+                            <div class="activity-info">
+                                <h3>Push-ups</h3>
+                                <span class="activity-badge">
+                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+                                    Camera-verified
+                                </span>
+                            </div>
+                        </div>
+                        <div class="activity-footer">
+                            <span class="activity-note">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                                1 rep = 30 sec
+                            </span>
+                            <button class="btn-small accent">Start Set</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Squats Card -->
+                    <div class="activity-card" onclick="showScreen('camera-activity')">
+                        <div class="activity-header">
+                            <div class="activity-icon accent-bg">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                            </div>
+                            <div class="activity-info">
+                                <h3>Squats</h3>
+                                <span class="activity-badge">
+                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/></svg>
+                                    Camera-verified
+                                </span>
+                            </div>
+                        </div>
+                        <div class="activity-footer">
+                            <span class="activity-note">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                                1 rep = 30 sec
+                            </span>
+                            <button class="btn-small accent">Start Set</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Steps Card -->
+                    <div class="activity-card">
+                        <div class="activity-header">
+                            <div class="activity-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4v16M11 4v16"/></svg>
+                            </div>
+                            <div class="activity-info">
+                                <h3>Steps</h3>
+                                <span class="activity-badge muted">Synced from Health</span>
+                            </div>
+                        </div>
+                        <div class="steps-progress">
+                            <div class="steps-info">
+                                <span>Today: <strong>3,400 steps</strong></span>
+                                <span class="accent">= 34 min</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: 34%"></div>
+                            </div>
+                        </div>
+                        <div class="activity-footer">
+                            <span class="activity-note">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                                100 steps = 1 min
+                            </span>
+                            <button class="btn-small">Sync Steps</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Reading Card -->
+                    <div class="activity-card">
+                        <div class="activity-header">
+                            <div class="activity-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            </div>
+                            <div class="activity-info">
+                                <h3>Reading</h3>
+                                <span class="activity-badge muted">Manual timer</span>
+                            </div>
+                        </div>
+                        <div class="activity-footer">
+                            <span class="activity-note">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                Max 20 min/day • 20 min remaining
+                            </span>
+                            <button class="btn-small">Start Timer</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <nav class="tab-bar">
+                    <div class="tab" onclick="showScreen('home')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                        <span>Home</span>
+                    </div>
+                    <div class="tab active" onclick="showScreen('earn')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8" stroke="white" stroke-width="2"/></svg>
+                        <span>Earn</span>
+                    </div>
+                    <div class="tab" onclick="showScreen('access')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+                        <span>Access</span>
+                    </div>
+                    <div class="tab" onclick="showScreen('stats')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+                        <span>Stats</span>
+                    </div>
+                </nav>
+            </div>
+            
+            <!-- Camera Activity Screen -->
+            <div class="screen" id="camera-activity">
+                <div class="camera-screen">
+                    <button class="camera-close" onclick="showScreen('earn')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                    </button>
+                    
+                    <div class="camera-title">Push-ups</div>
+                    
+                    <div class="silhouette-guide">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"><path d="M6 4v16M18 4v16M6 12h12"/></svg>
+                    </div>
+                    <p class="guide-text">Position yourself in frame</p>
+                    
+                    <div class="rep-counter">
+                        <div class="rep-number">12</div>
+                        <div class="rep-label">reps</div>
+                    </div>
+                    
+                    <div class="earned-badge">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8" stroke="white" stroke-width="2"/></svg>
+                        +6 min earned
+                    </div>
+                    
+                    <p class="tap-hint">Tap to simulate rep</p>
+                    
+                    <button class="btn-camera-finish" onclick="showScreen('earn')">Finish Set</button>
+                </div>
+            </div>
+            
+            <!-- Access Screen -->
+            <div class="screen" id="access">
+                <div class="screen-content with-tabs">
+                    <div class="nav-header large">
+                        <h1>Access</h1>
+                    </div>
+                    
+                    <div class="balance-card small">
+                        <div class="balance-left">
+                            <span class="balance-label">Available</span>
+                            <div class="balance-value"><span class="accent">18</span> <span class="unit">min</span></div>
+                        </div>
+                    </div>
+                    
+                    <!-- TikTok - Blocked -->
+                    <div class="access-card">
+                        <div class="access-app">
+                            <div class="app-icon-small tiktok locked">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                                <div class="lock-overlay">🔒</div>
+                            </div>
+                            <div class="access-info">
+                                <span class="access-name muted">TikTok</span>
+                                <span class="access-status muted">Blocked</span>
+                            </div>
+                        </div>
+                        <button class="btn-small accent" onclick="showScreen('unlock-modal')">Unlock</button>
+                    </div>
+                    
+                    <!-- Instagram - Unlocked -->
+                    <div class="access-card active">
+                        <div class="access-app">
+                            <div class="app-icon-small instagram">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            </div>
+                            <div class="access-info">
+                                <span class="access-name">Instagram</span>
+                                <span class="access-status accent">8 min remaining</span>
+                            </div>
+                        </div>
+                        <button class="btn-small active-btn" onclick="showScreen('active-session')">Active ▾</button>
+                    </div>
+                    
+                    <!-- YouTube - Blocked -->
+                    <div class="access-card">
+                        <div class="access-app">
+                            <div class="app-icon-small youtube locked">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                                <div class="lock-overlay">🔒</div>
+                            </div>
+                            <div class="access-info">
+                                <span class="access-name muted">YouTube</span>
+                                <span class="access-status muted">Blocked</span>
+                            </div>
+                        </div>
+                        <button class="btn-small accent" onclick="showScreen('unlock-modal')">Unlock</button>
+                    </div>
+                </div>
+                
+                <nav class="tab-bar">
+                    <div class="tab" onclick="showScreen('home')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                        <span>Home</span>
+                    </div>
+                    <div class="tab" onclick="showScreen('earn')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                        <span>Earn</span>
+                    </div>
+                    <div class="tab active" onclick="showScreen('access')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1" stroke="white" stroke-width="2" fill="none"/></svg>
+                        <span>Access</span>
+                    </div>
+                    <div class="tab" onclick="showScreen('stats')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+                        <span>Stats</span>
+                    </div>
+                </nav>
+            </div>
+            
+            <!-- Unlock Modal -->
+            <div class="screen" id="unlock-modal">
+                <div class="modal-overlay" onclick="showScreen('access')"></div>
+                <div class="modal-sheet">
+                    <div class="modal-handle"></div>
+                    
+                    <div class="modal-app-icon tiktok">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                    </div>
+                    <h2>Unlock TikTok</h2>
+                    
+                    <div class="unlock-slider-section">
+                        <span class="slider-label">Minutes to spend</span>
+                        <div class="slider-value">5</div>
+                        <input type="range" class="unlock-slider" min="1" max="15" value="5" oninput="updateSliderValue(this)">
+                        <div class="quick-buttons">
+                            <button class="quick-btn" onclick="setSliderValue(1)">1m</button>
+                            <button class="quick-btn active" onclick="setSliderValue(5)">5m</button>
+                            <button class="quick-btn" onclick="setSliderValue(10)">10m</button>
+                            <button class="quick-btn" onclick="setSliderValue(15)">15m</button>
+                        </div>
+                    </div>
+                    
+                    <div class="balance-after">
+                        <span>Balance after unlock:</span>
+                        <span class="balance-value">13 min</span>
+                    </div>
+                    
+                    <button class="btn-accent" onclick="showScreen('access')">Unlock Now</button>
+                    <button class="btn-text" onclick="showScreen('access')">Cancel</button>
+                </div>
+            </div>
+            
+            <!-- Active Session Modal -->
+            <div class="screen" id="active-session">
+                <div class="modal-overlay" onclick="showScreen('access')"></div>
+                <div class="modal-sheet">
+                    <div class="modal-handle"></div>
+                    
+                    <div class="session-timer-ring">
+                        <svg width="160" height="160" viewBox="0 0 160 160">
+                            <circle cx="80" cy="80" r="70" fill="none" stroke="#E5E5E5" stroke-width="8"/>
+                            <circle cx="80" cy="80" r="70" fill="none" stroke="#00D26A" stroke-width="8" stroke-dasharray="440" stroke-dashoffset="110" stroke-linecap="round" transform="rotate(-90 80 80)"/>
+                        </svg>
+                        <div class="session-app-icon instagram">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/></svg>
+                            <span>Instagram</span>
+                        </div>
+                    </div>
+                    
+                    <div class="session-time">
+                        <span class="session-time-value">07:43</span>
+                        <span class="session-time-label">remaining</span>
+                    </div>
+                    
+                    <p class="session-note">Instagram will lock automatically when time ends.</p>
+                    
+                    <button class="btn-secondary" onclick="showScreen('access')">End Session Early</button>
+                    <button class="btn-text" onclick="showScreen('access')">Close</button>
+                </div>
+            </div>
+            
+            <!-- Stats Screen -->
+            <div class="screen" id="stats">
+                <div class="screen-content with-tabs">
+                    <div class="nav-header large">
+                        <h1>Stats</h1>
+                    </div>
+                    
+                    <!-- Today Card -->
+                    <div class="stats-card">
+                        <div class="stats-header">
+                            <span>Today</span>
+                            <span class="stats-date">Friday, Dec 12</span>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value accent">24 <span class="stat-unit">min</span></div>
+                                <div class="stat-label">Earned</div>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-item">
+                                <div class="stat-value">18 <span class="stat-unit">min</span></div>
+                                <div class="stat-label">Spent</div>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-item">
+                                <div class="stat-value accent">6 <span class="stat-unit">min</span></div>
+                                <div class="stat-label">Balance</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Week Chart Card -->
+                    <div class="stats-card">
+                        <div class="stats-header">
+                            <span>This Week</span>
+                            <div class="chart-legend">
+                                <span class="legend-item"><span class="dot accent"></span>Earned</span>
+                                <span class="legend-item"><span class="dot gray"></span>Spent</span>
+                            </div>
+                        </div>
+                        <div class="chart-bars">
+                            <div class="chart-day">
+                                <div class="bars">
+                                    <div class="bar earned" style="height: 60%"></div>
+                                    <div class="bar spent" style="height: 50%"></div>
+                                </div>
+                                <span>Mon</span>
+                            </div>
+                            <div class="chart-day">
+                                <div class="bars">
+                                    <div class="bar earned" style="height: 80%"></div>
+                                    <div class="bar spent" style="height: 67%"></div>
+                                </div>
+                                <span>Tue</span>
+                            </div>
+                            <div class="chart-day">
+                                <div class="bars">
+                                    <div class="bar earned" style="height: 40%"></div>
+                                    <div class="bar spent" style="height: 40%"></div>
+                                </div>
+                                <span>Wed</span>
+                            </div>
+                            <div class="chart-day">
+                                <div class="bars">
+                                    <div class="bar earned" style="height: 100%"></div>
+                                    <div class="bar spent" style="height: 73%"></div>
+                                </div>
+                                <span>Thu</span>
+                            </div>
+                            <div class="chart-day">
+                                <div class="bars">
+                                    <div class="bar earned" style="height: 67%"></div>
+                                    <div class="bar spent" style="height: 60%"></div>
+                                </div>
+                                <span>Fri</span>
+                            </div>
+                            <div class="chart-day">
+                                <div class="bars">
+                                    <div class="bar earned" style="height: 27%"></div>
+                                    <div class="bar spent" style="height: 27%"></div>
+                                </div>
+                                <span>Sat</span>
+                            </div>
+                            <div class="chart-day">
+                                <div class="bars">
+                                    <div class="bar earned" style="height: 80%"></div>
+                                    <div class="bar spent" style="height: 60%"></div>
+                                </div>
+                                <span>Sun</span>
+                            </div>
+                        </div>
+                        <div class="week-summary">
+                            <div class="summary-item">
+                                <span class="summary-label">Time Blocked</span>
+                                <span class="summary-value">3h 40m</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Total Earned</span>
+                                <span class="summary-value accent">136 min</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Streak Card -->
+                    <div class="streak-card">
+                        <div class="streak-icon">🔥</div>
+                        <div class="streak-info">
+                            <div class="streak-value">4 days</div>
+                            <div class="streak-label">Current streak</div>
+                        </div>
+                        <div class="streak-dots">
+                            <span class="streak-dot active"></span>
+                            <span class="streak-dot active"></span>
+                            <span class="streak-dot active"></span>
+                            <span class="streak-dot active"></span>
+                            <span class="streak-dot"></span>
+                            <span class="streak-dot"></span>
+                            <span class="streak-dot"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <nav class="tab-bar">
+                    <div class="tab" onclick="showScreen('home')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                        <span>Home</span>
+                    </div>
+                    <div class="tab" onclick="showScreen('earn')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                        <span>Earn</span>
+                    </div>
+                    <div class="tab" onclick="showScreen('access')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+                        <span>Access</span>
+                    </div>
+                    <div class="tab active" onclick="showScreen('stats')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+                        <span>Stats</span>
+                    </div>
+                </nav>
+            </div>
+            
+        </div>
+        <div class="device-home-indicator"></div>
+    </div>
+    
+    <!-- Screen Navigation -->
+    <div class="screen-nav">
+        <h3>Screens</h3>
+        <div class="nav-buttons">
+            <button onclick="showScreen('onboarding-1')">Onboarding 1</button>
+            <button onclick="showScreen('onboarding-2')">Onboarding 2</button>
+            <button onclick="showScreen('onboarding-3')">Onboarding 3</button>
+            <button onclick="showScreen('onboarding-4')">Onboarding 4</button>
+            <button onclick="showScreen('home')" class="main">Home</button>
+            <button onclick="showScreen('earn')" class="main">Earn</button>
+            <button onclick="showScreen('camera-activity')">Camera Activity</button>
+            <button onclick="showScreen('access')" class="main">Access</button>
+            <button onclick="showScreen('unlock-modal')">Unlock Modal</button>
+            <button onclick="showScreen('active-session')">Active Session</button>
+            <button onclick="showScreen('stats')" class="main">Stats</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+
